@@ -12,7 +12,8 @@ data class Movie(
     val rating: Double,
     val year: String,
     val overview: String
-)
+) {
+}
 
 data class Review(
     val author: String,
