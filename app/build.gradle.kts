@@ -1,3 +1,12 @@
+import java.util.Properties
+
+
+val localProperties =Properties().apply{
+    load(rootProject.file("local.properties").inputStream())
+}
+
+val tmdbToken =localProperties.getProperty("TMDB_ACCESS_TOKEN")?:""
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -8,6 +17,11 @@ android {
     namespace = "com.fatur.sinemalist"
     compileSdk = 35
 
+    buildFeatures{
+        compose = true
+        buildConfig =true
+    }
+
     defaultConfig {
         applicationId = "com.fatur.sinemalist"
         minSdk = 35
@@ -16,6 +30,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String","TMDB_ACCESS_TOKEN","\"$tmdbToken\"")
     }
 
     buildTypes {
@@ -58,4 +73,13 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation("androidx.navigation:navigation-compose:2.9.0")
     implementation("io.coil-kt:coil-compose:2.7.0")
+
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
 }

@@ -1,9 +1,5 @@
 package com.fatur.sinemalist.data
 
-data class Genre(
-    val id: Int,
-    val name: String
-)
 
 data class Movie(
     val id: Int,
@@ -21,21 +17,6 @@ data class Review(
 )
 
 object DummyData {
-
-    val genres = listOf(
-        Genre(28, "Action"),
-        Genre(12, "Adventure"),
-        Genre(16, "Animation"),
-        Genre(35, "Comedy"),
-        Genre(80, "Crime"),
-        Genre(18, "Drama"),
-        Genre(14, "Fantasy"),
-        Genre(27, "Horror"),
-        Genre(10749, "Romance"),
-        Genre(878, "Science Fiction"),
-        Genre(53, "Thriller"),
-        Genre(10752, "War")
-    )
 
     val movies = listOf(
         Movie(

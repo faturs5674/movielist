@@ -10,7 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.fatur.sinemalist.data.Genre
+import com.fatur.sinemalist.data.model.Genre
 import com.fatur.sinemalist.ui.theme.SurfaceVariant
 import com.fatur.sinemalist.ui.theme.TextPrimary
 import com.fatur.sinemalist.ui.theme.TextSecondary
