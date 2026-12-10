@@ -22,7 +22,7 @@ private val CineScopeColors = darkColorScheme(
 )
 
 @Composable
-fun CineScopeTheme(
+fun SinemalistTheme(
     content: @Composable () -> Unit
 ) {
     MaterialTheme(
