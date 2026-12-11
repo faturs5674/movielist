@@ -85,4 +85,9 @@ dependencies {
 
     implementation("androidx.paging:paging-runtime:3.3.6")
     implementation("androidx.paging:paging-compose:3.3.6")
+
+    implementation(platform("io.insert-koin:koin-bom:4.1.1"))
+
+    implementation("io.insert-koin:koin-android")
+    implementation("io.insert-koin:koin-androidx-compose")
 }

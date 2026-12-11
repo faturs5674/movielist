@@ -2,7 +2,7 @@ package com.fatur.sinemalist.presentation.genre
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import coil.network.HttpException
+import retrofit2.HttpException
 import com.fatur.sinemalist.data.model.Genre
 import com.fatur.sinemalist.data.repository.GenreRepository
 import com.fatur.sinemalist.ui.components.UiState
@@ -43,7 +43,7 @@ class GenreViewModel(private val repository: GenreRepository):ViewModel()
                 )
             }catch (e:HttpException){
                 _uiState.value =UiState.Error(
-                    "server error: ${e.response}"
+                    "server error: ${e.message}"
                 )
             }catch (e:Exception){
                 _uiState.value = UiState.Error(

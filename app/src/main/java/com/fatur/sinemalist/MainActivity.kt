@@ -14,20 +14,19 @@ import androidx.navigation.navArgument
 import com.fatur.sinemalist.data.remote.RetrofitClient
 import com.fatur.sinemalist.data.repository.GenreRepository
 import com.fatur.sinemalist.presentation.genre.GenreViewModel
-import com.fatur.sinemalist.presentation.genre.GenreViewModelFactory
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.fatur.sinemalist.data.repository.MovieDetailRepository
 import com.fatur.sinemalist.data.repository.MovieRepository
 import com.fatur.sinemalist.presentation.detail.MovieDetailViewModel
-import com.fatur.sinemalist.presentation.detail.MovieDetailViewModelFactory
 import com.fatur.sinemalist.presentation.movie.MovieViewModel
-import com.fatur.sinemalist.presentation.movie.MovieViewModelFactory
 import com.fatur.sinemalist.ui.screens.detail.MovieDetailScreen
 import com.fatur.sinemalist.ui.screens.genre.GenreScreen
 import com.fatur.sinemalist.ui.screens.movies.MovieScreen
 import com.fatur.sinemalist.ui.theme.SinemalistTheme
+import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,28 +44,9 @@ class MainActivity : ComponentActivity() {
 fun SinemaNavigation() {
     val navController = rememberNavController()
 
-    val repository = remember {
-        GenreRepository(RetrofitClient.api)
-    }
+    val viewModel: GenreViewModel = koinViewModel()
 
-    val movieRepository = remember { MovieRepository(RetrofitClient.api) }
-
-    val movieDetailRepository = remember {
-        MovieDetailRepository(RetrofitClient.api)
-    }
-
-    val factory =remember {
-        GenreViewModelFactory(repository = repository)
-    }
-
-
-    val genreViewModel:GenreViewModel = viewModel(
-        factory = factory
-    )
-
-
-
-    val genreUiState by genreViewModel.uiState.collectAsState()
+    val genreUiState by viewModel.uiState.collectAsState()
 
     NavHost(navController =navController, startDestination = "genres"){
         composable("genres") {
@@ -76,7 +56,7 @@ fun SinemaNavigation() {
                      genre -> navController.navigate("movies/${genre.id}/${android.net.Uri.encode(genre.name)}")
                 },
                 onRetry = {
-                    genreViewModel.loadGenres()
+                    viewModel.loadGenres()
                 }
             )
         }
@@ -104,17 +84,12 @@ fun SinemaNavigation() {
             val genreId = entry.arguments?.getInt("genreId") ?: 0
 
 
-            val movieFactory = remember (genreId){
-                MovieViewModelFactory(repository=movieRepository, genreId = genreId)
-            }
-
-            val movieViewModel:MovieViewModel = viewModel(
-                factory =movieFactory,
-                key ="movie-$genreId"
+            val viewModel:MovieViewModel = koinViewModel(
+                parameters = { parametersOf(genreId)}
             )
 
                 MovieScreen(
-                    viewModel = movieViewModel,
+                    viewModel = viewModel,
                     genreName = genreName,
                     onMovieClick = {movie ->navController.navigate("detail/${movie.id}")},
                     onBackClick = {
@@ -134,22 +109,16 @@ fun SinemaNavigation() {
         ) { entry ->
             val movieId = entry.arguments?.getInt("movieId") ?: 0
 
-            val factory = remember(movieId) {
-                MovieDetailViewModelFactory(
-                    repository = movieDetailRepository,
-                    movieId = movieId
-                )
-            }
-
-            val detailViewModel: MovieDetailViewModel = viewModel(
-                key = "detail-$movieId",
-                factory = factory
+            val viewModel:MovieDetailViewModel = koinViewModel(
+                parameters = {
+                    parametersOf(movieId)
+                }
             )
 
             MovieDetailScreen(
-                viewModel = detailViewModel,
+                viewModel = viewModel,
                 onRetryDetail = {
-                    detailViewModel.loadDetail(movieId)
+                    viewModel.loadDetail(movieId)
                 },
                 onBackClick = {
                     navController.popBackStack()
