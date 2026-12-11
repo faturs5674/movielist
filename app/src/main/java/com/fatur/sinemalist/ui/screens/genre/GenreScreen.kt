@@ -1,6 +1,7 @@
 package com.fatur.sinemalist.ui.screens.genre
 
 import android.widget.Space
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,9 +21,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.fatur.sinemalist.data.DummyData
 import com.fatur.sinemalist.data.model.Genre
 import com.fatur.sinemalist.ui.components.GenreCard
 import com.fatur.sinemalist.ui.components.UiState
@@ -38,7 +39,7 @@ fun GenreScreen(
     onRetry:()->Unit
 ){
     Column (
-        modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp)
+        modifier = Modifier.background(Color(0xFF161B22)).fillMaxSize().padding(horizontal = 20.dp)
     ){
         Spacer(modifier = Modifier.height(28.dp))
 
